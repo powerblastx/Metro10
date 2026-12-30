@@ -1,6 +1,6 @@
 # Metro 10 Explorer
 
-**v1.0 Beta**  Under Construction
+**v1.0 Beta**  Under Construction - Unstable and Not Complete
  
  
 Windows 8.1's shell ported to Windows 10 22H2, including the desktop, taskbar, and start screen.
@@ -30,16 +30,12 @@ These are planned for future builds.
  
 ## How It Works
  
-The patcher reads `install.wim` from the Windows 8.1 image and takes out only the shell files it needs, such as `explorer.exe`, `twinui.dll` and `Windows.UI.Immersive.dll`. Each patched file is checked against a known hash first, and nothing is patched if it doesn't match.
- 
-The files are copied to `C:\explorer81` under private names and patched there. A few small helper DLLs fill in for functions that changed or were removed between 8.1 and 10. Windows 10's files are only read, to check that they are compatible.
- 
-Last, the patcher sets `C:\explorer81\explorer.exe` as the shell for your user account and restarts Explorer.
+The patcher reads `install.wim\esd` from the Windows 8.1 image and takes out only the shell files it needs, such as `explorer.exe`, `twinui.dll` and `Windows.UI.Immersive.dll`. Each patched file is checked against a known hash first, and nothing is patched if it doesn't match. The files are copied to `C:\explorer81` under private names and patched there. A few small helper DLLs fill in for functions that changed or were removed between 8.1 and 10. Windows 10's files are only read, to check that they are compatible. The patcher sets `C:\explorer81\explorer.exe` as the shell for your user account and restarts Explorer.
  
 ## Requirements
  
 - Windows 10 22H2 x64 (build 19045). Build 19041 is untested.
-- A Windows 8.1 x64 ISO or `install.wim`, build 9600 with Update 3 (files at version 6.3.9600.17415). Original 8.1 images without the update have older files and won't work.
+- A Windows 8.1 x64 ISO or `install.wim\esd`, build 9600 with Update 3 (files at version 6.3.9600.17415). Original 8.1 images without the update have older files and won't work.
  
 No Windows files are included in this. You need your own copy of Windows 8.1.
  
@@ -47,7 +43,7 @@ No Windows files are included in this. You need your own copy of Windows 8.1.
  
 1. Create a restore point, or back up anything important.
 2. Run `Metro10ExplorerPatcher.exe`.
-3. Click **Browse** and pick your Windows 8.1 ISO or `install.wim`. 
+3. Click **Browse** and pick your Windows 8.1 ISO or `install.wim\esd`. 
 4. Save your work and close any open folders.
 5. Click **Patch**. The output box shows each step.
   
@@ -68,7 +64,7 @@ reg delete "HKCU\Software\Microsoft\Windows NT\CurrentVersion\Winlogon" /v Shell
  
  
 ## Credits & Compatibility
- 
+This is a early release, don't expect full functionality or stability, use this at your own risk.
 Developed with the assistance of Claude AI, Not guaranteed to work on all configurations, Thanks!
 
 [www.powerblastx.com/software](https://www.powerblastx.com/software)
