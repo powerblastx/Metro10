@@ -26,8 +26,11 @@ These are planned for future builds.
 - No live tiles
 - Typing on the Start screen doesn't search yet
 - The notification icon settings page is disabled
+- File explorer unchanged
+- Logon UI is 10's
 - Only English Locale has been tested
- 
+
+Note: This is only for the shell experience such as desktop, file explorer, charms bar, start screen etc, not the theme, icons, sounds, etc, those will be seperate projects.
 ## How It Works
  
 The patcher reads `install.wim\esd` from the Windows 8.1 image and takes out only the shell files it needs, such as `explorer.exe`, `twinui.dll` and `Windows.UI.Immersive.dll`. Each patched file is checked against a known hash first, and nothing is patched if it doesn't match. The files are copied to `C:\explorer81` under private names and patched there. A few small helper DLLs fill in for functions that changed or were removed between 8.1 and 10. Windows 10's files are only read, to check that they are compatible. The patcher sets `C:\explorer81\explorer.exe` as the shell for your user account and restarts Explorer.
