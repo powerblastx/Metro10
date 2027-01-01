@@ -1,9 +1,9 @@
-# Metro 10 Explorer
+# Metro 10
 
-**v1.0 Beta**  Under Construction - Unstable and Not Complete
+Under Construction - Unstable and Not Complete
  
  
-Windows 8.1's shell ported to Windows 10 22H2, including the desktop, taskbar, and start screen.
+Windows 8.1 theme ported to Windows 10 22H2, including the desktop, taskbar, start screen, and more.
 
 <img width="716" height="306" alt="image" src="https://github.com/user-attachments/assets/dce6cd04-aa45-4c54-9f9b-efdd3ae4c5c9" />
 
@@ -15,22 +15,19 @@ Windows 8.1's shell ported to Windows 10 22H2, including the desktop, taskbar, a
 - Apps view
 - Desktop apps open from Start and the taskbar
 - 8.1 taskbar and Start button
+- File Explorer
+- Charms bar and corners
  
 ## Broken
  
 These are planned for future builds.
- 
-- Most UWP apps don't open. A few apps that make their own window, such as Photos, do open.
-- No charms bar or hot corners
-- The network icon opens a basic menu instead of the 8.1 side panel
 - No live tiles
 - Typing on the Start screen doesn't search yet
 - The notification icon settings page is disabled
-- File explorer unchanged
 - Logon UI is 10's
 - Only English Locale has been tested
 
-Note: This is only for the shell experience such as desktop, file explorer, charms bar, start screen etc, not the theme, icons, sounds, etc, those will be seperate projects.
+Note: This is only for the shell experience such as desktop, file explorer, charms bar, start screen etc, not the theme, icons, sounds, etc, those will be added soon.
 ## How It Works
  
 The patcher reads `install.wim\esd` from the Windows 8.1 image and takes out only the shell files it needs, such as `explorer.exe`, `twinui.dll` and `Windows.UI.Immersive.dll`. Each patched file is checked against a known hash first, and nothing is patched if it doesn't match. The files are copied to `C:\explorer81` under private names and patched there. A few small helper DLLs fill in for functions that changed or were removed between 8.1 and 10. Windows 10's files are only read, to check that they are compatible. The patcher sets `C:\explorer81\explorer.exe` as the shell for your user account and restarts Explorer.
